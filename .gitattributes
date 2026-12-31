@@ -1,0 +1,4 @@
+* text=auto
+# Keep repo plumbing out of release zips (git archive)
+.gitignore export-ignore
+.gitattributes export-ignore

@@ -1,0 +1,45 @@
+# SimpleTooltip
+
+Move the game tooltip for WoW Forever, or attach it to your cursor with an offset. On the cursor it never leaves the screen.
+
+## Install
+
+1. Download `SimpleTooltip-<version>.zip` from the
+   [latest release](https://github.com/SimpleWoWAddons/SimpleTooltip/releases/latest).
+2. Extract it into `World of Warcraft\_forever_\Interface\AddOns\`, so you end up with
+   `AddOns\SimpleTooltip\SimpleTooltip.toc`.
+3. `/reload` or restart the game.
+
+Do not use GitHub's green **Code > Download ZIP** button: that zip unpacks to a folder named
+`SimpleTooltip-main`, which WoW will not load unless you rename it to `SimpleTooltip`.
+
+## Usage
+
+| Command | What it does |
+| --- | --- |
+| `/stt` | Open or close the options window |
+| `/stt unlock` | Show a frame where the tooltip will appear, which you can drag |
+| `/stt lock` | Stop moving (right-clicking the frame does the same) |
+| `/stt reset` | Restore all defaults |
+
+The window can also be opened from **Game Menu → Options → AddOns → SimpleTooltip**.
+
+### Options
+
+- **Position:** Blizzard default (where Edit Mode puts it) or Custom (dragged). The custom spot is saved against the nearest screen corner, so the tooltip grows away from that edge.
+- **Cursor:**
+  - Attach to cursor
+  - Don't attach in combat: in combat the tooltip goes back to the default or custom position, and follows the cursor again when combat ends
+  - Which corner of the tooltip sits at the cursor
+  - Offset X / Y
+
+  If the tooltip would run off the screen, it flips to the other side of the cursor, and it is kept fully on screen.
+
+## Notes
+
+- Only tooltips that use the game's default spot are changed: units and objects in the world, action buttons, and so on. Tooltips that a frame or addon places itself stay where they are.
+- Settings are account-wide (`SimpleTooltipDB`).
+
+## License
+
+MIT, see [LICENSE](LICENSE).

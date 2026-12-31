@@ -1,0 +1,11 @@
+## Interface: 16001
+## Title: SimpleTooltip
+## Notes: Move the game tooltip, or attach it to your cursor with an offset.
+## Author: Tikal Copan
+## Version: 1.0.0
+## SavedVariables: SimpleTooltipDB
+## IconTexture: Interface\Icons\INV_Misc_Note_01
+
+Core.lua
+Tooltip.lua
+Options.lua
