@@ -176,7 +176,7 @@ local function BuildWindow()
 	local unlock = CreateFrame("CheckButton", nil, f, "UICheckButtonTemplate")
 	unlock:SetSize(26, 26)
 	unlock:SetPoint("TOPLEFT", COL1, -33)
-	unlock.Text:SetText("Unlock tooltip (drag to move)")
+	unlock.Text:SetText("Unlock tooltip (drag to move, or use Edit Mode)")
 	unlock.Text:SetFontObject("GameFontHighlight")
 	unlock:SetScript("OnClick", function(self) ns.SetUnlocked(self:GetChecked()) end)
 
@@ -195,7 +195,7 @@ local function BuildWindow()
 		RefreshControls()
 	end)
 	y = y - 34
-	local note = Label(f, "Unlock the tooltip and drag it to\nset a custom position. When it's on\nthe cursor, this is where it goes\nwhile attaching is switched off.", COL1, y, "GameFontDisableSmall")
+	local note = Label(f, "Drag the tooltip in Edit Mode or\nwhen unlocked to set a custom spot.\nWhen it's on the cursor, this is where\nit goes while attaching is off.", COL1, y, "GameFontDisableSmall")
 	note:SetJustifyH("LEFT")
 	y = y - 56
 	bottom = math.min(bottom, y)

@@ -7,5 +7,6 @@
 ## IconTexture: Interface\Icons\INV_Misc_Note_01
 
 Core.lua
+EditMode.lua
 Tooltip.lua
 Options.lua

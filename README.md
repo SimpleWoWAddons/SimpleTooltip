@@ -24,6 +24,10 @@ Do not use GitHub's green **Code > Download ZIP** button: that zip unpacks to a 
 
 The window can also be opened from **Game Menu → Options → AddOns → TikalsTooltip**.
 
+The tooltip's spot also shows while Blizzard's **Edit Mode** is open. Drag it there like any other
+frame: it gets Edit Mode's blue selection box, snaps to the screen, the grid and other frames
+(following Edit Mode's Snap setting), and Shift places it freely.
+
 ### Options
 
 - **Position:** Blizzard default (where Edit Mode puts it) or Custom (dragged). The custom spot is saved against the nearest screen corner, so the tooltip grows away from that edge.

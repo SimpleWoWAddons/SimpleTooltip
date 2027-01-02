@@ -139,22 +139,36 @@ function ns.Apply()
 			end
 		end
 	end
-	ns.UpdateMover()
+	ns.UpdatePlaceholder()
 end
 
 ---------------------------------------------------------------------------
--- Mover
+-- Placeholder: shows where the tooltip goes while Blizzard's Edit Mode is
+-- open or the addon is unlocked, and is dragged like an Edit Mode frame
+-- (see EditMode.lua).
 ---------------------------------------------------------------------------
-local mover
+local placeholder
 
-local function CreateMover()
-	local f = CreateFrame("Frame", "TikalsTooltipMover", UIParent, "TooltipBackdropTemplate")
+-- Save against the nearest screen corner so the tooltip grows away from
+-- that edge, like Blizzard's default spot does.
+local function SavePlaceholder(frame)
+	local sw, sh = UIParent:GetWidth(), UIParent:GetHeight()
+	local left, right, top, bottom = frame:GetLeft(), frame:GetRight(), frame:GetTop(), frame:GetBottom()
+	local cx, cy = (left + right) / 2, (top + bottom) / 2
+	local h = cx > sw / 2 and "RIGHT" or "LEFT"
+	local v = cy > sh / 2 and "TOP" or "BOTTOM"
+	local x = h == "RIGHT" and right - sw or left
+	local y = v == "TOP" and top - sh or bottom
+	ns.db.point = { v .. h, math.floor(x + 0.5), math.floor(y + 0.5) }
+	ns.db.position = "custom"
+	ns.Apply()
+	ns.RefreshWindow()
+end
+
+local function CreatePlaceholder()
+	local f = CreateFrame("Frame", "TikalsTooltipPlaceholder", UIParent, "TooltipBackdropTemplate")
 	f:SetSize(220, 70)
 	f:SetFrameStrata("DIALOG")
-	f:SetClampedToScreen(true)
-	f:SetMovable(true)
-	f:EnableMouse(true)
-	f:RegisterForDrag("LeftButton")
 	f:Hide()
 
 	local title = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
@@ -162,39 +176,25 @@ local function CreateMover()
 	title:SetText("TikalsTooltip")
 	local hint = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 	hint:SetPoint("TOP", title, "BOTTOM", 0, -6)
-	hint:SetText("Drag to move\nRight-click to lock")
+	hint:SetText("The tooltip appears here")
 
-	f:SetScript("OnDragStart", f.StartMoving)
-	f:SetScript("OnDragStop", function(self)
-		self:StopMovingOrSizing()
-		-- Save against the nearest screen corner so the tooltip grows away
-		-- from that edge, like Blizzard's default spot does.
-		local sw, sh = UIParent:GetWidth(), UIParent:GetHeight()
-		local left, right, top, bottom = self:GetLeft(), self:GetRight(), self:GetTop(), self:GetBottom()
-		local cx, cy = (left + right) / 2, (top + bottom) / 2
-		local h = cx > sw / 2 and "RIGHT" or "LEFT"
-		local v = cy > sh / 2 and "TOP" or "BOTTOM"
-		local x = h == "RIGHT" and right - sw or left
-		local y = v == "TOP" and top - sh or bottom
-		ns.db.point = { v .. h, math.floor(x + 0.5), math.floor(y + 0.5) }
-		ns.db.position = "custom"
-		ns.Apply()
-		ns.RefreshWindow()
-	end)
-	f:SetScript("OnMouseUp", function(_, button)
-		if button == "RightButton" then ns.SetUnlocked(false) end
-	end)
+	ns.AddMover(f, { name = "Tooltip", onMoved = SavePlaceholder })
 	return f
 end
 
-function ns.UpdateMover()
-	if not ns.unlocked then
-		if mover then mover:Hide() end
-		return
+function ns.UpdatePlaceholder()
+	if not placeholder then return end
+	if ns.IsMovable() then
+		PlaceStatic(placeholder)
+		placeholder:Show()
+	else
+		placeholder:Hide()
 	end
-	mover = mover or CreateMover()
-	PlaceStatic(mover)
-	mover:Show()
+end
+
+-- Called by EditMode.lua when Edit Mode opens or closes, or on (un)lock.
+function ns.OnMovableChanged()
+	ns.UpdatePlaceholder()
 end
 
 ---------------------------------------------------------------------------
@@ -202,6 +202,7 @@ end
 ---------------------------------------------------------------------------
 function ns.InitTooltip()
 	hooksecurefunc("GameTooltip_SetDefaultAnchor", OnDefaultAnchor)
+	placeholder = CreatePlaceholder()
 
 	inCombat = InCombatLockdown() or UnitAffectingCombat("player") or false
 	local events = CreateFrame("Frame")

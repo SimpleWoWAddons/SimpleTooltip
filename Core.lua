@@ -44,13 +44,11 @@ function ns.ResetAll()
 end
 
 ---------------------------------------------------------------------------
--- Move mode
+-- Move mode (Blizzard's Edit Mode also unlocks; see EditMode.lua)
 ---------------------------------------------------------------------------
-ns.unlocked = false
-
 function ns.SetUnlocked(unlocked)
 	ns.unlocked = unlocked
-	ns.UpdateMover()
+	ns.UpdateMovers()
 	RefreshWindow()
 end
 
@@ -71,6 +69,7 @@ loader:SetScript("OnEvent", function(self, event, arg1)
 		self:UnregisterEvent("ADDON_LOADED")
 	elseif event == "PLAYER_LOGIN" then
 		ns.InitTooltip()
+		ns.InitEditMode()
 		ns.CreateOptions()
 	end
 end)
@@ -81,7 +80,7 @@ SlashCmdList.TIKALSTOOLTIP = function(msg)
 	local cmd = (msg or ""):lower():match("^(%S*)")
 	if cmd == "unlock" or cmd == "move" then
 		ns.SetUnlocked(true)
-		ns.Print("Tooltip unlocked. Drag it to move, /ttt lock when done.")
+		ns.Print("Tooltip unlocked. Drag it to move (it snaps like Edit Mode, hold Shift to place freely), /ttt lock when done.")
 	elseif cmd == "lock" then
 		ns.SetUnlocked(false)
 		ns.Print("Tooltip locked.")
