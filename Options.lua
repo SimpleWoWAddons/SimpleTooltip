@@ -25,7 +25,7 @@ local function SetControlEnabled(control, enabled)
 end
 
 ---------------------------------------------------------------------------
--- Widgets (same look as SimpleCastBar)
+-- Widgets (same look as TikalsCastBar)
 ---------------------------------------------------------------------------
 local function Label(parent, text, x, y, template)
 	local fs = parent:CreateFontString(nil, "ARTWORK", template or "GameFontNormal")
@@ -56,7 +56,7 @@ end
 local sliderCount = 0
 local function Slider(parent, text, key, min, max, step, fmt, x, y, isEnabled)
 	sliderCount = sliderCount + 1
-	local s = CreateFrame("Slider", "SimpleTooltipOptionsSlider" .. sliderCount, parent, "UISliderTemplateWithLabels")
+	local s = CreateFrame("Slider", "TikalsTooltipOptionsSlider" .. sliderCount, parent, "UISliderTemplateWithLabels")
 	s:SetPoint("TOPLEFT", x + 24, y)
 	s:SetSize(142, 17)
 	s:SetMinMaxValues(min, max)
@@ -155,7 +155,7 @@ local CURSOR_ANCHORS = {
 }
 
 local function BuildWindow()
-	local f = CreateFrame("Frame", "SimpleTooltipOptions", UIParent, "BasicFrameTemplateWithInset")
+	local f = CreateFrame("Frame", "TikalsTooltipOptions", UIParent, "BasicFrameTemplateWithInset")
 	f:SetWidth(480)
 	f:SetPoint("CENTER", 0, 40)
 	f:SetFrameStrata("DIALOG")
@@ -170,7 +170,7 @@ local function BuildWindow()
 
 	local title = f:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 	title:SetPoint("TOP", 0, -5)
-	title:SetText("SimpleTooltip")
+	title:SetText("TikalsTooltip")
 
 	-- Header: unlock
 	local unlock = CreateFrame("CheckButton", nil, f, "UICheckButtonTemplate")
@@ -252,21 +252,21 @@ function ns.CreateOptions()
 	local panel = CreateFrame("Frame")
 	local title = panel:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
 	title:SetPoint("TOPLEFT", 16, -16)
-	title:SetText("SimpleTooltip")
+	title:SetText("TikalsTooltip")
 	local desc = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
 	desc:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -8)
-	desc:SetText("Move the game tooltip, or attach it to your cursor.\nYou can also type /stt.")
+	desc:SetText("Move the game tooltip, or attach it to your cursor.\nYou can also type /ttt.")
 	desc:SetJustifyH("LEFT")
 
 	local open = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
 	open:SetSize(200, 26)
 	open:SetPoint("TOPLEFT", desc, "BOTTOMLEFT", 0, -16)
-	open:SetText("Open SimpleTooltip")
+	open:SetText("Open TikalsTooltip")
 	open:SetScript("OnClick", function()
 		if SettingsPanel and SettingsPanel:IsShown() then SettingsPanel:Close(true) end
 		if not (ns.optionsFrame and ns.optionsFrame:IsShown()) then ns.ToggleOptions() end
 	end)
 
-	local category = Settings.RegisterCanvasLayoutCategory(panel, "SimpleTooltip")
+	local category = Settings.RegisterCanvasLayoutCategory(panel, "TikalsTooltip")
 	Settings.RegisterAddOnCategory(category)
 end

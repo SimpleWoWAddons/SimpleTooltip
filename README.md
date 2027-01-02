@@ -1,28 +1,28 @@
-# SimpleTooltip
+# TikalsTooltip
 
 Move the game tooltip for WoW Forever, or attach it to your cursor with an offset. On the cursor it never leaves the screen.
 
 ## Install
 
-1. Download `SimpleTooltip-<version>.zip` from the
-   [latest release](https://github.com/SimpleWoWAddons/SimpleTooltip/releases/latest).
+1. Download `TikalsTooltip-<version>.zip` from the
+   [latest release](https://github.com/TikalsWoWAddons/TikalsTooltip/releases/latest).
 2. Extract it into `World of Warcraft\_forever_\Interface\AddOns\`, so you end up with
-   `AddOns\SimpleTooltip\SimpleTooltip.toc`.
+   `AddOns\TikalsTooltip\TikalsTooltip.toc`.
 3. `/reload` or restart the game.
 
 Do not use GitHub's green **Code > Download ZIP** button: that zip unpacks to a folder named
-`SimpleTooltip-main`, which WoW will not load unless you rename it to `SimpleTooltip`.
+`TikalsTooltip-main`, which WoW will not load unless you rename it to `TikalsTooltip`.
 
 ## Usage
 
 | Command | What it does |
 | --- | --- |
-| `/stt` | Open or close the options window |
-| `/stt unlock` | Show a frame where the tooltip will appear, which you can drag |
-| `/stt lock` | Stop moving (right-clicking the frame does the same) |
-| `/stt reset` | Restore all defaults |
+| `/ttt` | Open or close the options window |
+| `/ttt unlock` | Show a frame where the tooltip will appear, which you can drag |
+| `/ttt lock` | Stop moving (right-clicking the frame does the same) |
+| `/ttt reset` | Restore all defaults |
 
-The window can also be opened from **Game Menu → Options → AddOns → SimpleTooltip**.
+The window can also be opened from **Game Menu → Options → AddOns → TikalsTooltip**.
 
 ### Options
 
@@ -38,7 +38,7 @@ The window can also be opened from **Game Menu → Options → AddOns → Simple
 ## Notes
 
 - Only tooltips that use the game's default spot are changed: units and objects in the world, action buttons, and so on. Tooltips that a frame or addon places itself stay where they are.
-- Settings are account-wide (`SimpleTooltipDB`).
+- Settings are account-wide (`TikalsTooltipDB`).
 
 ## License
 

@@ -58,7 +58,7 @@ end
 -- Init & slash command
 ---------------------------------------------------------------------------
 function ns.Print(msg)
-	print("|cff66bbffSimpleTooltip|r: " .. msg)
+	print("|cff66bbffTikalsTooltip|r: " .. msg)
 end
 
 local loader = CreateFrame("Frame")
@@ -66,8 +66,8 @@ loader:RegisterEvent("ADDON_LOADED")
 loader:RegisterEvent("PLAYER_LOGIN")
 loader:SetScript("OnEvent", function(self, event, arg1)
 	if event == "ADDON_LOADED" and arg1 == ADDON then
-		SimpleTooltipDB = SimpleTooltipDB or {}
-		ns.db = CopyDefaults(ns.defaults, SimpleTooltipDB)
+		TikalsTooltipDB = TikalsTooltipDB or {}
+		ns.db = CopyDefaults(ns.defaults, TikalsTooltipDB)
 		self:UnregisterEvent("ADDON_LOADED")
 	elseif event == "PLAYER_LOGIN" then
 		ns.InitTooltip()
@@ -75,13 +75,13 @@ loader:SetScript("OnEvent", function(self, event, arg1)
 	end
 end)
 
-SLASH_SIMPLETOOLTIP1 = "/stt"
-SLASH_SIMPLETOOLTIP2 = "/simpletooltip"
-SlashCmdList.SIMPLETOOLTIP = function(msg)
+SLASH_TIKALSTOOLTIP1 = "/ttt"
+SLASH_TIKALSTOOLTIP2 = "/tikalstooltip"
+SlashCmdList.TIKALSTOOLTIP = function(msg)
 	local cmd = (msg or ""):lower():match("^(%S*)")
 	if cmd == "unlock" or cmd == "move" then
 		ns.SetUnlocked(true)
-		ns.Print("Tooltip unlocked. Drag it to move, /stt lock when done.")
+		ns.Print("Tooltip unlocked. Drag it to move, /ttt lock when done.")
 	elseif cmd == "lock" then
 		ns.SetUnlocked(false)
 		ns.Print("Tooltip locked.")
@@ -92,6 +92,6 @@ SlashCmdList.SIMPLETOOLTIP = function(msg)
 	elseif cmd == "" or cmd == "config" or cmd == "options" then
 		ns.ToggleOptions()
 	else
-		ns.Print("Commands: /stt (options), /stt unlock, /stt lock, /stt reset")
+		ns.Print("Commands: /ttt (options), /ttt unlock, /ttt lock, /ttt reset")
 	end
 end

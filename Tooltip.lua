@@ -148,7 +148,7 @@ end
 local mover
 
 local function CreateMover()
-	local f = CreateFrame("Frame", "SimpleTooltipMover", UIParent, "TooltipBackdropTemplate")
+	local f = CreateFrame("Frame", "TikalsTooltipMover", UIParent, "TooltipBackdropTemplate")
 	f:SetSize(220, 70)
 	f:SetFrameStrata("DIALOG")
 	f:SetClampedToScreen(true)
@@ -159,7 +159,7 @@ local function CreateMover()
 
 	local title = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
 	title:SetPoint("TOP", 0, -14)
-	title:SetText("SimpleTooltip")
+	title:SetText("TikalsTooltip")
 	local hint = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 	hint:SetPoint("TOP", title, "BOTTOM", 0, -6)
 	hint:SetText("Drag to move\nRight-click to lock")
